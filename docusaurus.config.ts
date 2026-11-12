@@ -80,9 +80,9 @@ const config: Config = {
 			},
 			hideOnScroll: true,
 			items: [
+				// The docs are served with the other Trimatech plugins' docs; vercel.json redirects /docs there.
 				{
-					type: "docSidebar",
-					sidebarId: "tutorialSidebar",
+					href: "https://docs.trimatech.dev/click-to-build/intro",
 					position: "left",
 					label: "Docs",
 				},
@@ -113,7 +113,7 @@ const config: Config = {
 					items: [
 						{
 							label: "Tutorial",
-							to: "/docs/intro",
+							href: "https://docs.trimatech.dev/click-to-build/intro",
 						},
 					],
 				},
