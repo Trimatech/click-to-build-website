@@ -9,6 +9,8 @@ The **Tools** dock is a separate plugin window for runtime utilities (opened fro
 
 Clicking a tool in the grid selects it **and starts it immediately**; clicking the active tool again stops it. The currently selected tool shows a pin button; pinning adds it to the viewport **PINNED** bar so you can launch it without reopening the Tools dock.
 
+<img src="/img/tools/tools-grid.png" alt="Tools grid with Bounds selected, showing its pin button" width="50%" />
+
 - **Katana**: draw a straight slash across the screen to cut touched parts.
 - **Laser**: drag a freehand path to cut along the traced line.
 - **Nudger**: click a part face to move or resize by a precise step amount.
@@ -23,6 +25,7 @@ Clicking a tool in the grid selects it **and starts it immediately**; clicking t
 - **Replacer**: hover anything with a template picked and click to swap it out, keeping where it stood.
 - **Puncher**: draw a rectangle, triangle or polygon over the viewport to cut a hole through the parts behind it.
 - **Uploader**: find and upload meshes across the place that only exist in the current Studio session.
+- **Mesher**: merge the selected parts, models or folders into one MeshPart.
 
 Pinned tools use the same active/inactive state as the Tools dock. Click a pinned tool once to start it; click the active pinned tool again to stop.
 
@@ -30,7 +33,7 @@ Pinned tools use the same active/inactive state as the Tools dock. Click a pinne
 
 Use Nudger when two coplanar parts flicker from z-fighting, or when a part needs a tiny face-level size correction.
 
-![Nudger - screenshot needed](/img/placeholder.svg)
+![Nudger: one click pushes a z-fighting floor and wall back so the rug and poster show](/img/tools/nudger.gif)
 
 ### Settings
 
@@ -62,7 +65,9 @@ You can also cut along a Bezier path from **Shape Builder** using **Cut along pa
 
 Cut existing parts with either a straight screen slash (Katana) or a freehand traced path (Laser). Configure thickness, depth (in studs or as a layer count), and optionally recolor the resulting pieces.
 
-![Tools Bezier cut - screenshot needed](/img/placeholder.svg)
+![Katana: one straight slash cuts a pillar, a block and a ball](/img/tools/katana.gif)
+
+![Laser: a freehand wavy trace cuts a slot through a wall](/img/tools/laser.gif)
 
 ### Settings
 
@@ -73,6 +78,8 @@ Cut existing parts with either a straight screen slash (Katana) or a freehand tr
 - **Recolor cut pieces**: Tint separated pieces for easier inspection.
 
 ## Puncher
+
+![Puncher: drag a rectangle window, then click three corners for a triangle](/img/tools/puncher.gif)
 
 Draw over the viewport to cut a hole through the parts behind the shape. Drag a **Rectangle**, click three corners for a **Triangle**, or click **Polygon** corners and finish by clicking the first corner again or pressing Enter. Backspace removes the last polygon corner; Esc cancels.
 
@@ -85,7 +92,19 @@ Draw over the viewport to cut a hole through the parts behind the shape. Drag a 
 
 Locked parts are skipped. Cut parts become MeshParts that you can punch again; unions stay unions. Upload mesh results before saving or publishing.
 
+## Mesher
+
+Select parts, models or folders in Studio, whether the plugin built them or not, and press **Convert N to Mesh** at the top of the panel. Everything that can be meshed merges into one MeshPart with the part colors carried over. The panel says how many of the selected parts will merge; unions and trusses stay as parts. Mesher doesn't take over the mouse, so you keep selecting in Studio as usual.
+
+![Mesher: an eight-part model becomes one MeshPart](/img/tools/mesher.gif)
+
+Only the outside gets meshed. Faces buried inside other parts or pressed flat against a neighbour are dropped, so a wall of touching blocks comes out as its outer shell.
+
+The new mesh only exists in this Studio session until it is uploaded. Press **Upload N mesh to Roblox**, which appears under Convert while the selection holds meshes that aren't uploaded, or turn on **Upload mesh to Roblox automatically**. Use [Uploader](#uploader) to find pending meshes anywhere in the place.
+
 ## Uploader
+
+<img src="/img/tools/uploader-panel.png" alt="Uploader panel listing pending meshes" width="50%" />
 
 Open **Uploader** to scan the place for MeshParts whose geometry has not been uploaded. Click a listed row to select its meshes and focus the camera on them. Press **Rescan place** after creating more meshes, then use the upload button to save all pending meshes found by the scan.
 
@@ -95,7 +114,7 @@ Uploads replace the temporary mesh data in place, preserving the part's size, pr
 
 Resize many parts at once in the same visual direction — like Studio's Scale tool, but for a whole build. Click parts to select them (Shift-click adds/removes, or use the Explorer), then drag one of the small per-axis cube handles that appear on the selection bounds. Handles stay the same size on screen and work on rotated parts.
 
-![Resizer - screenshot needed](/img/placeholder.svg)
+![Resizer: widening a house keeps the roof a triangle while windows and the door keep their size](/img/tools/resizer.gif)
 
 In the default **Stretch** mode the selection resizes like one solid shape: parts scale and shift together so walls, roofs, and frames stay flush — widening a house keeps its wedge roof a perfect triangle. Anything much shorter than the selection along the drag direction counts as a *small detail* and keeps its size: glued in place when it sits at an end (window frame sides, house corner walls), or following its relative spot when it sits in the middle (windows spread evenly along a widened wall).
 
@@ -122,7 +141,7 @@ In the default **Stretch** mode the selection resizes like one solid shape: part
 
 Turn any post-and-gate pair into a working swinging door. Click the **post** (the fixed side), then click the **gate**. A vertical hinge is added at the gate's edge nearest the post — the post is anchored, the gate is un-anchored and swings.
 
-![Door - screenshot needed](/img/placeholder.svg)
+![Door: click the post, then the gate](/img/tools/door.gif)
 
 ### Settings
 
@@ -134,7 +153,7 @@ Turn any post-and-gate pair into a working swinging door. Click the **post** (th
 
 Round the edges and corners of a block you have already built. Turn the tool on and hover a block — all twelve of its edges and eight of its corners light up straight away: **blue** where an edge is still sharp, **green** where it is already rounded. Drag an edge inwards and the rounding grows under your cursor, snapped to your **Grid Size**, with the block rebuilding live so you can see the radius you are choosing; drag it back out to nothing and that edge goes sharp again. A click instead of a drag toggles an edge or corner on or off at the last radius you dragged to.
 
-![Rounder - screenshot needed](/img/placeholder.svg)
+![Rounder: drag an edge, then a corner](/img/tools/rounder.gif)
 
 Roblox cannot bend a part, so the block becomes several — the flat parts of it, plus a **cylinder** for each rounded edge and a **ball** for each rounded corner. Every piece is copied from the block you started with, so material, colour, transparency, anchoring and collision come across on their own.
 
@@ -156,7 +175,7 @@ Roblox cannot bend a part, so the block becomes several — the flat parts of it
 
 The Rounder turned inside out: it softens the sharp **crease where two parts meet** — a wall standing on a floor, a step against its riser, a beam under a ceiling. Point at the crease and it lights up amber, with two green lines showing how far the smoothing will reach along each part. Drag away from the crease — across the floor or up the wall, whichever suits your view — and the curve grows under your cursor, snapped to your **Grid Size**; drag it back to nothing and it is gone again. A click without a drag smooths the corner at the **Radius** in the panel.
 
-![Smoother - screenshot needed](/img/placeholder.svg)
+![Smoother: drag the wall-floor crease, then click the step's crease](/img/tools/smoother.gif)
 
 Nothing of the two parts is touched: the smoothing is its own run of parts sitting in the corner, copied from the part you pointed at, so its material and colour match on their own — and you can come back at any time to drag it bigger, change its smoothness, or take it off. It also works on corners that aren't square (a ramp meeting a floor, a leaning wall) and fills them with the curve that actually touches both faces.
 
@@ -174,7 +193,7 @@ Nothing of the two parts is touched: the smoothing is its own run of parts sitti
 
 Point at a hole and Fill builds the part that belongs in it: the missing tile in a floor, the space left between four blocks, the gap where a window is going to go. The parts around the hole already say exactly how big it is, so there is nothing to measure and nothing to type. Hover the **surface the hole is in** — the floor you can see through the gap, the ground inside an unfinished room — and the fill appears as a ghost: fitted to the empty space, as tall as the parts around it, wearing their colour and material. Click to build it. The surrounding parts are never touched.
 
-![Fill - screenshot needed](/img/placeholder.svg)
+![Fill: hover the ground in a missing tile and click](/img/tools/fill.gif)
 
 Fill does not care how big your build is: rather than examining the whole surface, it fires a fan of rays out across it from your cursor and works only from the parts that wall that point in — finding a hole in a whole city costs the same as finding one between four blocks. The surface you hover can be anything at all, terrain included; walls are read as boxes (blocks exactly, unions and meshes as their bounding boxes; spheres, cylinders and wedges are ignored).
 
@@ -198,7 +217,7 @@ A **green** preview is a closed hole — parts all the way round it. **Amber** m
 
 Cuts one part into two. Point at any face and the part is drawn as the two parts a click would leave — one green, one blue, with the cut plane between them — and the plane follows your cursor across the face. Click and they are built: no CSG and no meshes, just two plain parts that exactly fill the one that was there, so both halves can still be resized, rounded, coloured and split again.
 
-![Splitter - screenshot needed](/img/placeholder.svg)
+![Splitter: the cut plane follows the cursor; near the top edge it lies flat](/img/tools/splitter.gif)
 
 Your cursor steers the **direction** as well as the position: the cut runs parallel to the edge you are nearest, so drifting towards a wall's end stands the plane up alongside it, and drifting towards its top lies the cut down flat. Hold **Shift** to turn the cut the other way for as long as you hold it. A cut only ever runs across the two axes lying *in* the face you point at — point at another face for the third.
 
@@ -217,7 +236,7 @@ The **larger half is the original part**, resized; only the smaller one is new. 
 
 Swaps what is already in your place for something better, keeping where it stood. Pick the model or part you want in the panel — the same template picker the rest of the plugin uses — start the tool, and everything you hover is drawn as the template already standing in its place: **red** outline for what goes, **green** for what arrives. Click and the swap happens: the replacement takes the old one's position and rotation and is parented where the old one was parented. Nothing is destroyed — undo hands back the exact model that went in.
 
-![Replacer - screenshot needed](/img/placeholder.svg)
+![Replacer: grey placeholders swapped for a tree template, one click each](/img/tools/replacer.gif)
 
 A hundred first-draft trees turned every which way come back as the real tree turned every which way, one click each.
 
@@ -240,7 +259,7 @@ A hundred first-draft trees turned every which way come back as the real tree tu
 
 Fixes a part whose axes point the wrong way — the model is lying on its side, or its forward is really its top. Hover a part and a **blue** patch and arrow show which face is its forward right now; the face under your mouse lights up **amber**, showing what it would become. Click it and the part swaps its axes onto that face: width, height and depth swap over with them, so a block keeps sitting in exactly the same place and only its facing changes. **Green** means that face is already the forward one.
 
-![Reorient - screenshot needed](/img/placeholder.svg)
+![Reorient: click the top, then a side, to make it the forward face](/img/tools/reorient.gif)
 
 Decals, attachments, welds and stud surfaces are carried over to the new axes, so nothing jumps out of place. A **red** outline warns that the part is not a plain block (a wedge, cylinder, mesh or union): its axes are baked into its shape, so reorienting will visibly turn it.
 
@@ -251,6 +270,8 @@ Decals, attachments, welds and stud surfaces are carried over to the new axes, s
 - **Mark selected parts**: show the blue face patch and arrow on every selected part (up to 24), so you can see which way a whole group faces at a glance.
 
 ## Bounds
+
+![Bounds: Generate fits a PrimaryPart box to each selected model](/img/tools/bounds.gif)
 
 Select one or more models in Explorer, choose **Bounds** in the Tools dock, then press **Generate**. Each selected model gets an invisible part fitted to its contents and assigned as its PrimaryPart. Nested parts count toward the bounds, but nested models only receive their own PrimaryPart if you select them too. Studio selection stays available while the panel is open.
 

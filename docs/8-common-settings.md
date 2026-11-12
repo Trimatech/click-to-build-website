@@ -115,13 +115,12 @@ What gets copied to the new Shape (when a template is set):
 
 ### Surface Settings
 
-![Surface Settings](/img/common/surface-settings.png)
+<img src="/img/common/surface-settings.png" alt="Surface Settings" width="50%" />
 
-- Points on one surface: Constrains new points to the current work plane for even elevation.
+- Lock to first surface (on by default): every point after the first stays on the same surface and work plane as the first one. Turn it off to place each point on a different surface or in free 3D space, such as a rectangle spanning two surfaces or a curve through 3D space.
+- Set height per point: a click locks the point's grid position, the mouse then raises or lowers it, and a second click sets its height. Works with most shapes; circular shapes and Polygon offer it for their first point, which lifts the whole work plane. Needs Lock to first surface on. Hold Shift for free (unsnapped) height.
 - Max Corner (∠): Limits the turn angle between consecutive segments to keep corners clean.
 - Ignore invisible parts: Skip fully transparent/invisible parts when snapping and cutting, so hidden helper parts don't interfere with building. Leave off to keep treating invisible parts as solid surfaces.
-
-  ![Ignore invisible parts - screenshot needed](/img/placeholder.svg)
 
 ### Offset Settings
 
@@ -245,7 +244,7 @@ What gets copied to the new Shape (when a template is set):
 - Show info box: Toggle on‑screen hints and shortcuts.
 - Show distances UI: Display live distances between points while placing. This also shows an **angle indicator** — X/Z component lines and the angle between the active segments, with a right-angle marker and perpendicular guide when the segments are axis-parallel.
 
-  ![Angle indicator - gif needed](/img/placeholder.svg)
+  ![Angle indicator: X/Z components and the angle update as the cursor swings round](/img/common/angle-indicator.gif)
 
 - Show spacing UI: Measure the shape you are drawing against the last one you built, square to its nearest face — so a row of fence posts reads its own spacing as you place it, with nothing to count. A thin line is drawn across the space between the two with the clear gap written on it in studs, and nothing else. It follows the cursor before the first click, then the shape you are drawing, and it measures out of the last build's own faces however that build is turned.
 - Show coordinates UI: Display point coordinates (X, Y, Z values) while placing.
@@ -259,6 +258,8 @@ What gets copied to the new Shape (when a template is set):
 ### Pinned viewport shortcuts
 
 Rows with a pin button can be added to the viewport **PINNED** bar. This keeps frequently used controls close to the cursor while you build, without reopening the full plugin panel.
+
+<img src="/img/common/pinned-bar.png" alt="PINNED bar with Shapes, grid Mode, Finish and Toggles rows" width="40%" />
 
 Common pinned controls include:
 
@@ -274,7 +275,7 @@ Use **Show pinned UI** in Advanced Settings to hide or show the pinned bar.
 
 At the bottom of each builder panel (and the Tools dock), the **What's New** accordion lists recent release notes. A red dot appears when there is a changelog you have not opened yet — expand the accordion once to mark it as read.
 
-![Whats New accordion - screenshot needed](/img/placeholder.svg)
+<img src="/img/common/whats-new-accordion.png" alt="What's New accordion" width="50%" />
 
 ## Related 🔗
 

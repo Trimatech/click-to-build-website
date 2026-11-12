@@ -10,6 +10,20 @@ This page lists notable changes across releases. Use it to track new features, i
 - Shape Builder: Adding of arched corner (half-arch corner)
 - **Shape Builder: Edit Mode for Shapes** (In Progress): Add edit mode functionality for shapes (Rectangle, QuadBox, Roundbox, PillBox, Pyramid, Platform, Wedge, CornerWedge, Plane, TriangleFrom4Points) similar to Polygon/Bezier. Points should be constrained to their defining mode: depth points only move in depth direction, height points only move along work plane Y axis, width points move freely on work plane. When entering edit mode during point definition, mouse position should be added to points array.
 
+## 1.18.4
+
+- Fixed Studio freezing with "plugin is not responding" when opening a builder. Studio rewrites a plugin's whole settings file on every saved setting, and when other local plugins had made that file large, loading Click to Build's settings one by one took over 30 seconds. All Click to Build settings are now kept under one entry, so opening takes under a second. Your existing settings carry over the first time you open each builder.
+- [Keyboard shortcuts](/docs/reference-shortcuts) work after you click in a plugin window. Shift+P, Shift+G, Shift+V, Shift+T, Shift+F, Shift+R and holding Shift used to do nothing until you clicked back into the 3D view. Esc still needs the 3D view, because Studio keeps Esc for itself in plugin windows.
+- Shift+G no longer cancels itself when two builder windows are open.
+
+## 1.18.3
+
+- Fixed a solid slab at [Line](/docs/shape-builder#building-from-a-template) corners built from a model template with **Touch** alignment. A repeating part that sits back from the corner, like a fence post at one end of the template, was bridged across the whole corner. Now a repeating part only connects around the corner when it reaches the end of its run. Road dashes still connect.
+
+## 1.18.2
+
+- [What's New](/docs/reference-common-settings#whats-new-changelog-in-plugin) shows the date of each release next to its version number.
+
 ## 1.18.1
 
 - New [Puncher](/docs/tools#puncher): draw holes, choose depth and selection scope, and set a part limit with cutting progress.
@@ -224,7 +238,7 @@ The biggest release yet: a family of six finishing tools for geometry you have a
 - **Shape Builder: New Voxel tool**: Build with whole grid cells — hover a cell and drag up to extrude blocks (green preview); hover the top of a block you made and drag down to remove cells (red preview).
     - Respects the current work plane and grid size; blocks are placed and carved relative to the surface you are building on.
     - Removal cuts through stacked blocks in the column, using boolean subtraction for non-box parts when needed.
-    ![Voxel tool - gif needed](/img/placeholder.svg)
+    ![Voxel tool](/img/shapes/shape-voxel.gif)
 - **Voxel Optimize**: When enabled, adjacent same-height blocks with matching material (material, variant, color, transparency, reflectance, textures) merge into larger rectangles — no CSG, rectangle-only retiling.
 - **Voxel Advanced building**: When enabled, hovering near a cell edge extrudes a wedge rising at that edge; hovering near a corner gives a corner wedge peaking there. Hover a wedge's top edge (or a corner wedge's peak) to resize it — drag to zero to remove it.
 - **Output routing overlay**: A compact viewport info box shows where generated content goes, with a quick Workspace ↔ Selection toggle and a lock to pin routing to the current selection.
@@ -236,13 +250,13 @@ The biggest release yet: a family of six finishing tools for geometry you have a
     - **Height (studs)**: How far the new part is extruded outward from the hovered face.
     - **Lip (widen on all sides)**: Optionally grow the footprint outward by a set number of studs.
     - **Dynamic lip**: When enabled, the lip overhangs only the edge/corner under the cursor instead of widening every side (hover the center to widen all sides).
-    ![Stamp tool - gif needed](/img/placeholder.svg)
+    ![Stamp tool](/img/shapes/shape-stamp.gif)
 - **Shape Builder: Preset Size (locked dimensions)**: In Width → Depth → Height mode you can lock Width, Depth, and/or Height to a fixed value to skip that click.
     - Lock Height to stamp parts at a constant height; lock Width/Depth for repeatable footprints.
     - Leave a dimension empty (0) to keep drawing it dynamically with the mouse.
-    ![Preset Size inputs - screenshot needed](/img/placeholder.svg)
+    <img src="/img/shapes/preset-size.png" alt="Preset Size inputs" width="50%" />
 - **Angle indicator while drawing**: Live X/Z component lines and the angle between the active segments are shown as you place points, with a right-angle marker and perpendicular indicator when segments are axis-parallel.
-    ![Angle indicator - gif needed](/img/placeholder.svg)
+    ![Angle indicator](/img/common/angle-indicator.gif)
 - **Surface Settings: Ignore invisible parts**: Skip fully transparent/invisible parts when snapping and cutting, so hidden helpers don't interfere with building.
 - **Model Placer: Flip Model**: New toggle reverses the placement axis direction, with a matching axis indicator and offset handling for templates that were authored facing the other way.
 - **Grid rendering improvements**: Refreshed grid colors and extent calculation for clearer, more consistent grids across modes.

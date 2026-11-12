@@ -39,7 +39,7 @@ Controls the direction in which consecutive models are placed. The preview shows
 -   If axis detection behaves unexpectedly, add or adjust a `PrimaryPart` using "Add primary part 🧱" and try again.
 -   **Flip Model**: Reverses the placement axis direction for templates that were authored facing the other way. The axis indicator and placement offset update to match, so the model lines up without re-authoring its `PrimaryPart`.
 
-    ![Flip Model toggle - screenshot needed](/img/placeholder.svg)
+    ![Flip Model off (left) and on (right): the blue axis guide moves to the other side of the template](/img/model/flip-model-toggle.png)
 
 ### Corner Settings / Other Settings
 

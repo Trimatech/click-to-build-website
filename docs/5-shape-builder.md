@@ -57,7 +57,7 @@ Constrained square variant of the center-based mode. Click the center, then a si
 
 In **Width → Depth → Height** mode you can lock any of the three dimensions to a fixed value so you don't have to click to define it. This is great for repeatable footprints and for stamping parts at a constant height.
 
-![Preset Size inputs - screenshot needed](/img/placeholder.svg)
+<img src="/img/shapes/preset-size.png" alt="Preset Size with Height locked to 1" width="50%" />
 
 - **Preset Size** is a checkbox, so the dimension fields stay out of the way until you want them — and switching it off keeps whatever you had typed, it just stops applying.
 - **Width / Depth / Height**: Type a value (studs) to lock that dimension. The corresponding click is skipped and the part is built using the preset value.
@@ -118,6 +118,8 @@ Draws exactly like a **Block**, but places a real, working `SpawnLocation` — a
 
 Draw modes and preset sizes match [Block](#shape---block). Spawn adds the settings below.
 
+![Shape Spawn: three clicks with Height preset to 1](/img/shapes/shape-spawn.gif)
+
 #### Spawn
 
 - **Neutral** (on by default): anyone can spawn here whatever team they're on. Turn it off to reserve the pad for one team.
@@ -154,6 +156,8 @@ Set Fixed Size to "-"(0.0001) while using Punch Mode to split parts exactly alon
 Treads winding around a central axis as they climb — tower staircases, lighthouse interiors, wizard towers.
 
 Drawn centre → radius → height, the same three clicks as Lathe and Donut. Every setting describes one step — its turn, rise and thickness — and the staircase builds as many identical steps as fit the height you drag, so a tread never changes shape when the height does. You don't set a step count or a total turn: both fall out of the height.
+
+![Shape Spiral Stairs: centre, radius, then drag the height](/img/shapes/shape-spiral-stairs.gif)
 
 #### Spiral Stairs Settings
 
@@ -222,6 +226,8 @@ When you know the width of the sphere. Especially good when working with Grid.
 A silhouette spun around an axis — the one shape behind every round, turned thing: cones, domes, bells, onion domes, barrels, pots, vases, jugs and wine glasses. Drawn centre → radius → height, and whichever profile you pick is scaled to the height you drag, so it squashes and stretches: a **Perfect Dome** as tall as its radius is a true half-sphere, shorter is a saucer, taller is an egg.
 
 There is no separate Cone shape and no separate Dome shape, because they were never separate shapes — the same three clicks and the same machine, differing only in the curve handed to it. So the curve is a setting: **Perfect Cone** and **Perfect Dome** are the first two entries in the **Profile** list.
+
+![Shape Lathe: the Onion profile drawn centre, radius, height](/img/shapes/shape-lathe.gif)
 
 #### Lathe Settings
 
@@ -907,13 +913,15 @@ Use this to carve grooves, slots, or tunnels along a curved guide without buildi
 
 #### Curve Library
 
-![Curve Library - screenshot needed](/img/placeholder.svg)
+<img src="/img/shapes/curve-library.png" alt="Curve Library accordion" width="50%" />
 
 The **Curve Library** accordion lists ready-made Bezier presets you can place in one click:
 
-- **Closed 2D**: Circle, Rounded Square, Capsule, Star, Heart, Infinity ∞
-- **Open 2D**: Half-circle, Wave
+- **Closed 2D**: Circle, Ellipse, Rounded square, Capsule, Teardrop, Heart, Hexagon, Star, Gear, Cross, Arrow, Infinity ∞
+- **Open 2D**: Half-circle, Wave, Spiral
 - **3D**: Spring (helix)
+
+![Curve Library: Build the Heart preset, click its centre, then size it](/img/shapes/curve-library.gif)
 
 Click **Build** on a preset to start placement on the active work plane. Adjust radius with your mouse, then commit like any other shape.
 
@@ -928,11 +936,13 @@ Enable Edit Mode (Shift+G) to interactively adjust the curve after placing point
 - **Move point**: Click & drag any anchor point to reposition it
 - **Delete point**: Select a point (turns red) then press Backspace/Delete
 - **Add point**: Click on an edge between anchors to insert a new point
-- **Resize bounding box**: Drag the box handles (with axis rods) to scale the whole curve
-- **Rotate**: Use the rotation handle on the bounding box to spin the curve in the work plane
-- **Size labels**: W, H, and D labels show the bounding box dimensions while edit mode is active
+- **Whole-curve transform gizmo** (checkbox under the Edit Mode toggle, off by default): shows a bounding-box gizmo for the whole curve:
+    - **Move**: drag the arrows to shift the whole curve
+    - **Resize**: drag the box handles to scale it
+    - **Rotate**: drag the ring to spin it in the work plane
+    - **Size labels**: W, H and D show the bounding-box dimensions
 
-![Curve bbox edit mode - screenshot needed](/img/placeholder.svg)
+![Curve whole-curve transform gizmo](/img/shapes/curve-bbox-edit.jpg)
 
 The curve updates in real-time as you edit, making it easy to refine paths. Sharp bends automatically get triangle bevels so tight corners stay visually clean.
 
@@ -956,9 +966,9 @@ When using Fill mode with 3D curves that change elevation, there may be small ga
 
 Draw a path of connected straight segments — a road, wall, fence, curb, or pipe run — by clicking to place points. Each segment is built as its own part, and every turn between segments is shaped by the **Corner Type**. With no template, Line builds a plain box per segment sized by **Height & Width**, so you don't need to prepare any geometry first. Point a Part or Model template at it (in Template Settings) to build from that shape instead.
 
-![Shape Line Settings - screenshot needed](/img/placeholder.svg)
+<img src="/img/shapes/line-settings.png" alt="Shape Line Settings" width="50%" />
 
-![Shape Line - gif needed](/img/placeholder.svg)
+![Shape Line: five clicks with Curve corners, then Finish Building](/img/shapes/shape-line.gif)
 
 #### How to use
 
@@ -978,7 +988,7 @@ When there is no template (or "Copy shape" is off), each part is a plain box:
 
 Choose how each turn between two segments is shaped:
 
-![Line Corner Types - screenshot needed](/img/placeholder.svg)
+![Line Corner Types: None, Sharp, Round, Bevel, Chamfer and Curve](/img/shapes/line-corner-types.jpg)
 
 - **None**: Segments simply meet; no extra corner geometry.
 - **Sharp**: A mitered joint that fills the wedge between the two segments for a clean, solid corner.
@@ -993,17 +1003,17 @@ Choose how each turn between two segments is shaped:
         - Exact: the curve as wedges shaped to the bend, so the road keeps its real edges the whole way round.
         - Blocks only: one plain box per facet, each grown a little at both ends so it buries itself in the block beside it and in the two straights — a quarter of the parts for the same curve, with the overlap hidden inside solid parts. The outer edge becomes a run of flats sitting just outside the true curve, so raise Resolution if you can see them.
 
-![Line Corner Types comparison - gif needed](/img/placeholder.svg)
-
 :::tip
-Corner rounding lines up best with the **None** corner alignment.
+Each corner type has a corner alignment it lines up with, and the panel warns you when they don't match:
+
+- **Sharp**: **Touch** or **None**.
+- **Round**: **None**. Other alignments leave a visible seam.
+- **Curve**: **Touch** only. The arc is built from the pulled-back segment ends, so any other alignment leaves it detached.
 :::
 
 #### Corner Alignment
 
-Controls how parts meet at a turn (applies in every mode): **Outside**, **Inside**, **Fill**, **Touch**, or **None**.
-
-![Line Corner Alignment - screenshot needed](/img/placeholder.svg)
+Controls how parts meet at a turn (applies in every mode): **Outside**, **Inside**, **Fill**, **Touch**, or **None**. The [Line settings screenshot](#shape---line) above shows the picker.
 
 #### Building from a template
 
@@ -1015,15 +1025,15 @@ Pick a **Part** or **Model** in Template Settings to build the line from an exis
     - **Extend to mouse position**: Stretch the current segment out to the cursor.
     - **Spacing**: Gap (studs) between repeated copies.
 
-![Line with template - gif needed](/img/placeholder.svg)
+![Line with a fence model template in Copy mode](/img/shapes/line-template.gif)
 
 #### Edit Mode
 
 Enable **Edit Mode** (Shift+G) to adjust a placed line after the fact — on both plain and template lines, just like Polygon and Curve:
 
-![Line Edit Mode - gif needed](/img/placeholder.svg)
+![Line Edit Mode: select and drag a point, then click a segment to insert one](/img/shapes/line-edit-mode.gif)
 
-- **Move point**: Click & drag any point to reposition it.
+- **Move point**: Click a point to select it, then drag it (or use the move gizmo that appears on it).
 - **Add point**: Click a segment to insert a new point.
 - **Delete point**: Select a point (it turns red) then press Backspace/Delete.
 
@@ -1036,6 +1046,8 @@ Draws exactly like a **Line**, but every run is a **cylinder** instead of a box 
 Point placement, Edit Mode, loop closing, and the grid/work-plane behaviour all match [Line](#shape---line).
 
 <img src="/img/shapes/pipe-settings.png" alt="Shape Pipe Settings" width="50%" />
+
+![Shape Pipe: four clicks, each bend sealed with a sphere](/img/shapes/shape-pipe.gif)
 
 #### How to use
 
@@ -1065,6 +1077,8 @@ Draws like a **Line**, but every run is a climbable `TrussPart` — ladders, sca
 
 Point placement, Edit Mode and loop closing all match [Line](#shape---line).
 
+![Shape Truss: three clicks along the ground](/img/shapes/shape-truss.gif)
+
 #### Truss Settings
 
 - **Style**: **Alternating** is the classic zig-zag ladder, **Bridge** adds crossed supports for a heavier scaffold look, and **Plain** drops the diagonals, leaving just the rails and rungs.
@@ -1080,9 +1094,9 @@ A single truss run can't exceed 512 studs; the engine caps it. Place an extra po
 
 A stack-on-face tool: hover any part's face and click to create a new part that matches that face's footprint, extruded outward along the face normal. Perfect for quickly building up greebles, ledges, caps, and stacked details without measuring.
 
-![Shape Stamp Settings - screenshot needed](/img/placeholder.svg)
+<img src="/img/shapes/stamp-settings.png" alt="Shape Stamp Settings" width="50%" />
 
-![Shape Stamp - gif needed](/img/placeholder.svg)
+![Shape Stamp: lipped slabs stacked on a block, a cap on a cylinder, a ledge on a side face](/img/shapes/shape-stamp.gif)
 
 #### How to use
 
@@ -1174,9 +1188,9 @@ If your cursor is over a spot that is already blocked, there is no clear rectang
 
 A grid-cell extrusion tool: hover a cell on the work plane and drag up to stack blocks; hover the top of an existing block and drag down to carve cells away. Great for fast terrain, walls, and blocky structures aligned to the grid.
 
-![Shape Voxel Settings - screenshot needed](/img/placeholder.svg)
+<img src="/img/shapes/voxel-settings.png" alt="Shape Voxel Settings" width="50%" />
 
-![Shape Voxel - gif needed](/img/placeholder.svg)
+![Shape Voxel: hover a cell and drag up to stack blocks](/img/shapes/shape-voxel.gif)
 
 #### How to use
 
