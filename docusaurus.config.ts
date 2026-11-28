@@ -126,7 +126,7 @@ const config: Config = {
 						},
 						{
 							label: "YouTube",
-							href: "https://www.youtube.com/@TrimatechGames",
+							href: "https://www.youtube.com/@MayGoRblx",
 						},
 					],
 				},
