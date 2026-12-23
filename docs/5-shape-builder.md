@@ -486,6 +486,20 @@ This functionality is a predecessor to "Edit Selected Polygon". It creates a cop
 
 ![Shape Triangle](/img/shapes/shape-triangle.gif)
 
+#### Draw Mode
+
+##### Three Corners
+
+Click the three corners of the triangle on the surface, then drag how thick it is. The triangle lies flat on the surface.
+
+##### Base, Tip in the Middle
+
+Click across one end of the base, drag how far the base runs, then drag the tip up. The triangle stands on the edge you clicked with its tip over the middle, so both sides slope the same. Use it for a gable roof in one shape.
+
+##### Base, Tip Anywhere
+
+The same base, but the last click places the tip freely: up sets the height and sideways moves the tip along the edge you clicked. Use it for a roof with an off-centre ridge, a lean-to (tip over a base corner), or an overhang (tip past the edge). It is easiest to place looking at the triangle from its end.
+
 ### Shape - Wedge
 
 ![Shape Wedge Settings](/img/shapes/wedge-settings.png)
