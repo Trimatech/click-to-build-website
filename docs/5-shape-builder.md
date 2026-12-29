@@ -25,8 +25,26 @@ Draw primitives and custom geometry directly in the viewport with live previews,
 6. Building will end after placing the last point.
 7. You have created a shape.
 
+### Status line
+
+The line at the bottom of the viewport says what your next click does, which step you are on, the sizes so far and the keys that work right now. Turn it on or off with **Show status line** in Advanced Settings.
+
+### Typing an exact size
+
+While you draw, press **Tab** and type a number instead of clicking. Click the first corner of a Block, move the mouse in the direction you want, press Tab, type `12` and press Enter. The width is now 12 studs. The next side is ready for its number, so move the mouse, type `8` and press Enter, and do the same for the height. The direction comes from the mouse, the length from the number, and the grid does not round it.
+
+This works for **Block**, **Seat** and **Spawn**, and for every segment of **Line**, **Pipe** and **Truss**. On those three, press Tab again for each segment. Backspace corrects a digit. Esc, a click, or Enter with nothing typed closes the size box, and a click also places the size you typed. The Tab key is needed because Studio uses the keys 1 to 5 for its own tools. Sizes go from 0.05 to 2048 studs.
+
+### Esc and Enter
+
+- **Esc** takes back one thing at a time: the size box, then Edit Mode, then the last point. With nothing left it stops the builder.
+- **Enter** finishes the shape when it has enough points.
+- **Clear and cancel** asks for a second click when there is something to lose.
+
 :::tip Pause a build with Shift+P
 The points you've placed stay exactly where they are, but the plugin lets go of the mouse so you can change settings, move the camera and click around Studio without a stray click landing in your build. Press **Shift+P** again (or the Resume button on the paused badge) to carry on from where you stopped. What is frozen on screen is what you get: change a setting while paused and the frozen preview follows it, and finishing from there builds the shape you are looking at.
+
+A build also pauses by itself when you close its window or pick another Studio tool, so your points are not lost. The badge in the viewport has **Resume** and **Finish**.
 :::
 
 ## Supported shapes
@@ -431,7 +449,7 @@ Select all the parts that make up a polygon, or a folder/model that contains tho
 Then press "Edit Selected Polygon ✏️". It regenerates all corner points including the height point and goes into Edit Mode. Then you can change height or move/remove/add points. When done, either:
 
 - Exit "Edit Mode" by unchecking Edit Mode checkbox (or using shortcut Shift+G)
-- Click "Finish Building" (or using shortcut Shift+T)
+- Press Enter or click "Finish drawing"
 
 Note: Separate the UnionOperation before editing; otherwise you’ll be editing its bounding box.
 
@@ -827,7 +845,7 @@ Create smooth curves by placing anchor points. The plugin generates parts along 
 2. Click to place anchor points (minimum 3 points required)
 3. The curve automatically smooths between points using Catmull-Rom interpolation
 4. Adjust settings in the panel as you place points
-5. Press Space or click "Finish Building" to complete
+5. Press Space or Enter, or click "Finish drawing" to complete
 
 #### Settings
 
@@ -893,6 +911,8 @@ When a template is selected, the **Template Axis** dropdown appears:
 - **Y / -Y**: Template's Y axis follows the curve direction
 - **X / -X**: Template's X axis follows the curve direction
 
+Picking a part fills Width and Height from its X and Y size. That fits the Z axis. After you choose another axis, press **Use template dimensions** under Width to fill Height, Width and Length from the part as it is turned for that axis.
+
 This lets you orient models correctly regardless of how they were authored.
 
 ![Curve with Template](/img/shapes/curve-template.gif)
@@ -914,7 +934,7 @@ After placing at least two points on a Bezier path, you can subtract a swept cut
 **What it does**
 
 1. Samples the current Bezier path into sweep frames (matching how parts would be built along the curve).
-2. Sweeps the template part along those frames via `GeometryService.SweepPartAsync`.
+2. Sweeps the template part along those frames via `GeometryService.SweepPartAsync`. The cut follows the parts in the preview, including the corner type at a bend, and stops where the path stops. If you use **Spacing**, the gaps are cut too, so the groove has no breaks.
 3. Subtracts the resulting hull from sliceable parts (same scope as Punch: all touching parts or only selected, per your cutter settings).
 
 Use this to carve grooves, slots, or tunnels along a curved guide without building placeholder parts first.
@@ -960,6 +980,8 @@ Enable Edit Mode (Shift+G) to interactively adjust the curve after placing point
 
 The curve updates in real-time as you edit, making it easy to refine paths. Sharp bends automatically get triangle bevels so tight corners stay visually clean.
 
+With **Fill**, no template and no **Spacing**, a corner sits exactly on the point you placed. With a part template, pick the **Sharp**, **Bevel** or **Round** corner type to get the same. In the other cases the path may cut a sharp corner short. If **Grid-align first and last parts** moves the first or last part of a very short leg, the corner next to it moves along.
+
 #### 3D Curves
 
 The Bezier Path supports 3D curves. Place points at different heights and the curve will smoothly interpolate through all of them. The parallel transport algorithm ensures parts maintain consistent orientation without unexpected twisting.
@@ -989,7 +1011,18 @@ Draw a path of connected straight segments — a road, wall, fence, curb, or pip
 1. Select the **Line** shape from the shape selector.
 2. Click to place points. A straight part is drawn between each pair of consecutive points, updating live as you move the mouse.
 3. Adjust settings (Height, Width, Corner Type, alignment) while placing — the preview updates.
-4. Press **Space** to close the loop (connect the last point back to the first), or click **Finish Building** to end an open line.
+4. Press **Space** to close the loop (connect the last point back to the first). Press **Enter** or click **Finish drawing** to end an open line.
+
+#### Quick lines
+
+One click sets the size, the corner type and the alignment that fits it:
+
+| Preset | Width | Height | Corner type | Alignment |
+|---|---|---|---|---|
+| Wall | 1 | 12 | Sharp | Touch |
+| Road | 25 | 1 | Round | None |
+| Fence | 0.5 | 6 | Sharp | Touch |
+| Curb | 1 | 0.5 | Bevel | Touch |
 
 #### Part Settings (plain mode)
 
@@ -1068,7 +1101,7 @@ Point placement, Edit Mode, loop closing, and the grid/work-plane behaviour all 
 1. Select the **Pipe** shape from the shape selector (next to Line).
 2. Click to place points. A cylinder is drawn between each pair of consecutive points, updating live as you move the mouse.
 3. Set the **Diameter** while placing — the whole pipe updates, not just new runs.
-4. Press **Space** to close the loop, or click **Finish Building** to end an open run.
+4. Press **Space** to close the loop. Press **Enter** or click **Finish drawing** to end an open run.
 
 #### Pipe Settings
 

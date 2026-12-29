@@ -26,6 +26,9 @@ Clicking a tool in the grid selects it **and starts it immediately**; clicking t
 - **Puncher**: draw a rectangle, triangle or polygon over the viewport to cut a hole through the parts behind it.
 - **Uploader**: find and upload meshes across the place that only exist in the current Studio session.
 - **Mesher**: merge the selected parts, models or folders into one MeshPart.
+- **Array**: repeat the selection in a line, a grid, a circle or upward as storeys.
+
+Press **Esc** in the 3D view to step back. During a drag or a half-drawn cut it cancels that first, and the next Esc stops the tool.
 
 Pinned tools use the same active/inactive state as the Tools dock. Click a pinned tool once to start it; click the active pinned tool again to stop.
 
@@ -231,6 +234,32 @@ The **larger half is the original part**, resized; only the smaller one is new. 
 - **Snap (studs)**: the cut snaps to steps measured from the near end of the part along the axis you are cutting — `1` cuts a 10-stud wall into 1|9, 2|8, 3|7… `0` is freehand. Measured along the *part*, not in world space, so halves land on round sizes however the part is turned.
 - **Gap (studs)**: material taken out at the seam, like the width of a blade — for panel lines, expansion joints, or simply seeing that the part really came apart. `0` leaves the halves touching exactly; the gap is shared evenly so the cut stays where you put it.
 - **Copy contents to the new half**: the larger half keeps its name, children and welds regardless. On, the new half is a full copy (decals, attachments, welds, scripts); off, it is the bare part — what you want when the contents only made sense once.
+
+## Array
+
+Repeats what you have selected. Use it for fence posts, windows, chairs around a table or the floors of a tower.
+
+1. Select parts, models or folders. Several objects are copied together as one group.
+2. Click **Array**. Cyan copies show where everything will go.
+3. Change the settings until the preview is right.
+4. Press **Create copies**. All the copies are one undo step.
+
+Every copy keeps its contents, and welds between copied parts point at the parts of the same copy. The original does not change. New copies land beside it in the Explorer.
+
+### Settings
+
+- **Arrange as**:
+    - Line: one direction, set with the axis buttons.
+    - Grid: rows in two directions. The original is the first corner.
+    - Circle: around a point you click. **Angle** is 360 for a full circle, less for an arc with a copy at each end, and negative to go clockwise seen from above. **Turn copies with the circle** keeps the same side of each copy toward the center. Move the center with **Center X** and **Center Z**, or press **Pick center** to click a new one.
+    - Storeys: straight up.
+- **Total**: how many there will be with the original counted. 5 makes 4 new copies.
+- **Spacing**:
+    - Gap: the empty space between two copies. `0` makes them touch and a negative number makes them overlap.
+    - Center to center: the distance from the middle of one copy to the middle of the next, for posts every 10 studs. Switching between the two keeps the copies where they are.
+- **Axes** (Line and Grid): World follows the place's X, Y and Z. Local follows the first selected object, for a build that stands at an angle.
+
+One array can add up to 500 copies and 10,000 parts. A selection that is welded to something you did not select cannot be copied, because every copy would be tied to that same part. The panel names both parts so you can select them together.
 
 ## Replacer
 

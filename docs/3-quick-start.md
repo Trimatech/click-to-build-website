@@ -21,13 +21,13 @@ title: Quick Start Guide
 ## Create your first block 🧱
 
 1. Select Shape Builder
-2. Click "Start Building"
-3. Block shape is already preselected
+2. Click the **Block** tile to start. The first time you open the panel, a short guide shows each step
+3. The line at the bottom of the viewport says what your next click does
 4. Click once in the 3D viewport to set the first point (corner of a block)
 5. Click in another location to set second point (2nd corner of a block)
 6. Click in another location to set third point (3rd corner of a block)
-7. Move the mouse up or down to set the block height.
-8. Click to set the current height.
+7. Move the mouse up or down to set the block height, or press Tab and type a number.
+8. Click or press Enter to set the current height.
 9. A block is created.
 
 ![Shape Builder add a block](/img/create-a-block2.gif)

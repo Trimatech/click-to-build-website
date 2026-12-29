@@ -24,19 +24,20 @@ Punch Mode turns your current shape into a cutter instead of a builder. While it
 - All other shapes use Solid Modeling automatically.
 - Nothing is applied until you finish making the cut part; Undo works as usual.
 - By default, the cutter will cut everything it touches. Parts can be inside a folder or model, or nested deep in the Explorer tree — it does not matter. If it touches the part, it will cut it.
+- Punch Mode stays on while you keep cutting. It turns off when you stop drawing, start a tool, or pick another shape after a cut, so the next shape you draw is built and does not cut anything by accident.
 - Tip: Use "Only selected parts" to limit the operation, and "Keep Cutout" if you need the removed piece (e.g., making a door from a wall).
 
 #### Settings for all Shapes except Block
 
 ![Punch Settings](/img/common/punch-settings-other.png)
 
-- Enable Punch Mode: Use shape as cutter/puncher instead of builder.
+- Enable Punch Mode: Use shape as cutter/puncher instead of builder. Stamp, Voxel, Line, Pipe, Truss and Spawn cannot cut.
 - Keep Cutter Part: Keep the shape you used to punch as a separate part. (Enable if you also need the cutter for various reasons. E.g., you cut a tunnel through many parts and want the cutter part to be used for collision detection inside the tunnel.)
 - Scope:
     - All touching parts (Cuts through everything)
     - Only selected parts (Cuts only through selected parts)
 
-- Solid Modeling: Merge into a single union when using boolean subtract.
+- Merge results within each parent: joins the pieces left after a cut into one union for each model or folder they were in. Parts in different models stay apart, and nothing moves out of your models.
 
 #### Settings for Block
 
@@ -241,7 +242,8 @@ What gets copied to the new Shape (when a template is set):
 - Point Size: Visual size of control points while editing.
 - Custom grid color: Leave off to let grid lines auto-adapt to the surface color, or turn it on to paint every grid line with one fixed color.
     - Grid Color: Color picker shown when Custom grid color is enabled.
-- Show info box: Toggle on‑screen hints and shortcuts.
+- Show status line: One line at the bottom of the viewport with the next step, the sizes so far and the keys that work right now. If you had shortcuts turned off before this setting existed, it starts off too.
+- Show info box: Toggle on‑screen hints and shortcuts. The list hides while the status line is showing, because both would say the same.
 - Show distances UI: Display live distances between points while placing. This also shows an **angle indicator** — X/Z component lines and the angle between the active segments, with a right-angle marker and perpendicular guide when the segments are axis-parallel.
 
   ![Angle indicator: X/Z components and the angle update as the cursor swings round](/img/common/angle-indicator.gif)
